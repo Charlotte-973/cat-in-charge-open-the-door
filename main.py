@@ -1,25 +1,27 @@
-"""Cat's Out-of-Office: write the cat's auto-reply to entry.txt.
-
-Revised after duelling five candidates against the judge brief: the
-meetings/naps/food-bowl version read like a stock cat joke, so it was
-replaced with the door line -- promotion to in-charge plus the very
-specific feline need for a door to be open without using it.
-"""
+"""Emit the feline auto-reply for the vacationing human's inbox."""
 
 import os
+from pathlib import Path
 
-LINE = (
-    "Out of office: my human is on vacation and left me in charge. "
-    "For urgent matters, please open the door. "
-    "I won't go through it, but I needed it open."
-)
+FRAGMENTS = [
+    "Out of office: my human is on vacation ",
+    "and left me in charge. ",
+    "For urgent matters, please open the door. ",
+    "I won't go through it, ",
+    "but I needed it open.",
+]
+
+
+def build_reply():
+    reply = "".join(FRAGMENTS)
+    assert 1 <= len(reply) <= 200
+    return reply
 
 
 def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+    target_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    target_dir.mkdir(parents=True, exist_ok=True)
+    (target_dir / "entry.txt").write_text(build_reply(), encoding="utf-8")
 
 
 if __name__ == "__main__":
